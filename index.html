@@ -1,1 +1,784 @@
-PLACEHOLDER
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Duduzile & Sipho</title>
+<meta name="description" content="Duduzile and Sipho. 19 and 20 December 2026, Dindela, Limpopo. RSVP, gifts, places to stay, directions and gallery.">
+<meta name="theme-color" content="#FCFAF6">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://www.duduzilewedssipho.co.za/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Duduzile & Sipho">
+<meta property="og:url" content="https://www.duduzilewedssipho.co.za/">
+<meta property="og:title" content="Duduzile & Sipho">
+<meta property="og:description" content="You are invited to the wedding of Duduzile and Sipho. 19 and 20 December 2026, Dindela, Limpopo. Kindly reply by 15 November.">
+<meta property="og:image" content="https://www.duduzilewedssipho.co.za/save-the-date.jpg">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta property="og:image:alt" content="Duduzile and Sipho wedding invitation">
+<meta name="twitter:card" content="summary_large_image">
+<style>html{color-scheme:light}img{max-width:100%}</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display+SC:wght@400;700&display=swap">
+<style>
+/* Layout: the save-the-date envelope as the opening card, then each section set as its own
+   piece of ivory stationery inside a double hairline frame, stacked down a single column.
+   Deliberately one light look (paper stock), so no dark-theme blocks. */
+[hidden] { display: none !important; }
+:root {
+  --ground: #E9DECB;       /* table the stationery sits on */
+  --paper: #FCFAF6;        /* ivory envelope stock */
+  --paper-2: #F2EADD;
+  --ink: #3A2317;          /* black lettering, as on the invitation */
+  --ink-soft: #6A4D3B;
+  --gold: #A8845A;         /* the invitation's gold: rules, date */
+  --gold-deep: #7A5838;    /* gold for small text (AA on ivory) */
+  --seal: #4A2C1D;         /* wax-seal gold, buttons */
+  --seal-deep: #3A2317;
+  --rule: rgba(168, 132, 90, .5);
+  --field: rgba(255, 255, 255, .62);
+  --display: "Playfair Display SC", "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
+  --serif: "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+
+/* 3D backdrop (scene.js): fixed behind the page, which sits above it */
+#stage { position: fixed; inset: 0; z-index: 0; display: block; width: 100vw; height: 100vh; pointer-events: none; }
+.wrap { position: relative; z-index: 1; }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: rgba(252, 250, 246, .93);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-inner {
+  max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  display: flex; align-items: center; gap: 18px; height: 64px;
+}
+.logo { flex: none; display: block; line-height: 0; }
+.logo img { height: 46px; width: auto; }
+.logo:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.links { display: flex; gap: 20px; min-width: 0; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.links::-webkit-scrollbar { display: none; }
+.links a {
+  font-family: var(--display); font-size: 12px; letter-spacing: .18em; text-decoration: none;
+  white-space: nowrap; padding: 6px 0; border-bottom: 1px solid transparent;
+}
+.links a:hover, .links a:focus-visible { border-bottom-color: var(--ink); outline: none; }
+@media (max-width: 620px) {
+  .links { gap: 16px; padding-right: 18px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .logo img { height: 40px; }
+}
+
+/* ---------- Page column ---------- */
+.wrap {
+  max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+  display: grid; gap: 28px;
+}
+
+/* Stationery sheet with the double hairline frame from the artwork */
+.sheet {
+  position: relative; background: var(--paper);
+  box-shadow: 0 24px 50px -30px rgba(58, 35, 23, .3), 0 1px 3px rgba(58, 35, 23, .08);
+  padding: clamp(48px, 9vw, 72px) clamp(28px, 8vw, 72px);
+  min-width: 0;
+}
+.sheet::before, .sheet::after { content: ""; position: absolute; pointer-events: none; border: 1px solid var(--rule); }
+.sheet::before { inset: 14px; }
+.sheet::after { inset: 19px; }
+.sheet > * { position: relative; }
+
+/* Leaf sprigs in the invitation's line-art style, alternating top right / bottom left down the page */
+.sheet.pr, .sheet.pl { background-repeat: no-repeat; background-color: var(--paper); }
+.sheet.pr { background-image: url("leaf-tr.svg"); background-position: right 0 top 0; background-size: clamp(120px, 34%, 220px) auto; }
+.sheet.pl { background-image: url("leaf-bl.svg"); background-position: left 0 bottom 0; background-size: clamp(120px, 34%, 220px) auto; }
+
+.hero { padding: 0; background: var(--paper); }
+.hero::before, .hero::after { display: none; }
+.hero img { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 1 / 1; }
+.hero-foot {
+  display: grid; justify-items: center; gap: 14px; text-align: center;
+  padding: 28px 24px 40px; border-top: 1px solid var(--rule);
+}
+.countdown { display: flex; gap: clamp(18px, 6vw, 44px); justify-content: center; font-variant-numeric: lining-nums tabular-nums; }
+.countdown div { display: grid; justify-items: center; }
+.countdown b { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 8.5vw, 42px); line-height: 1; color: var(--gold); }
+.countdown span { font-family: var(--display); font-size: 11px; letter-spacing: .2em; color: var(--ink-soft); margin-top: 6px; }
+
+/* Type */
+.kicker { font-family: var(--display); font-size: 12px; letter-spacing: .22em; color: var(--gold-deep); margin: 0; text-align: center; padding-left: .22em; }
+h2 {
+  font-family: var(--display); font-weight: 400; text-align: center;
+  font-size: clamp(26px, 6.4vw, 38px); letter-spacing: .1em; line-height: 1.2;
+  margin: 8px 0 0; padding-left: .1em; text-wrap: balance;
+}
+.lead { text-align: center; font-style: italic; color: var(--ink-soft); max-width: 46ch; margin: 14px auto 0; text-wrap: balance; }
+.short-rule { width: 120px; height: 1px; background: var(--gold); margin: 26px auto 30px; position: relative; }
+.short-rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; background: var(--gold); transform: translate(-50%, -50%) rotate(45deg); box-shadow: 0 0 0 5px var(--paper); }
+.label { font-family: var(--display); font-size: 11px; letter-spacing: .2em; color: var(--gold-deep); }
+.tbc { color: var(--ink-soft); font-style: italic; }
+
+/* The Day */
+.events { display: grid; grid-template-columns: 1fr 1fr; text-align: center; }
+.event { display: grid; gap: 6px; align-content: start; justify-items: center; padding: 6px clamp(10px, 3vw, 26px); min-width: 0; }
+.event + .event { border-left: 1px solid var(--rule); }
+.event p { margin: 0; text-wrap: balance; }
+.event .time { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 5.4vw, 30px); letter-spacing: .06em; line-height: 1.1; margin-top: 4px; font-variant-numeric: lining-nums; }
+.event .venue-line { font-size: 19px; line-height: 1.3; }
+.event .sub { font-style: italic; color: var(--ink-soft); font-size: 16px; line-height: 1.35; }
+.dress { display: grid; justify-items: center; gap: 4px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--rule); text-align: center; }
+.dress p { margin: 0; font-size: 18px; }
+@media (max-width: 520px) {
+  .events { grid-template-columns: 1fr; gap: 26px; }
+  .event + .event { border-left: 0; border-top: 1px solid var(--rule); padding-top: 26px; }
+}
+
+/* Buttons */
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--display); font-weight: 400; font-size: 13px; letter-spacing: .2em;
+  padding: 14px 24px 13px; min-height: 48px; text-decoration: none; cursor: pointer;
+  background: var(--seal); color: #FBF7F0; border: 1px solid var(--seal);
+  transition: background .15s, color .15s;
+}
+.btn:hover { background: var(--seal-deep); border-color: var(--seal-deep); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--gold); }
+.btn.ghost:hover { background: rgba(168, 132, 90, .08); }
+.btn:focus-visible, .textlink:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.btn.block { width: 100%; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+/* RSVP form */
+.form { display: grid; gap: 18px; max-width: 460px; margin: 0 auto; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > label, .field > .label { padding-left: 2px; }
+input[type=text], input[type=email], input[type=tel], select, textarea {
+  width: 100%; font: inherit; font-size: 17px; color: var(--ink);
+  background: var(--field); border: 1px solid rgba(168, 132, 90, .45); border-radius: 2px;
+  padding: 11px 14px; outline: none; transition: border-color .15s, background .15s;
+}
+textarea { min-height: 86px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: rgba(106, 77, 59, .55); font-style: italic; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--ink); background: #fff; }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice label {
+  display: grid; place-items: center; text-align: center; cursor: pointer; min-height: 56px; padding: 10px 8px;
+  border: 1px solid rgba(168, 132, 90, .45); background: var(--field); font-size: 17px; line-height: 1.2; transition: all .15s;
+}
+.choice input:checked + label { background: var(--seal); color: #FBF7F0; border-color: var(--seal); }
+.choice input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 460px) { .row2 { grid-template-columns: 1fr; } }
+.err { color: #9A3B24; font-size: 16px; font-style: italic; margin: 0; }
+.done { display: grid; gap: 14px; max-width: 460px; margin: 0 auto; text-align: center; }
+.done p { margin: 0; }
+.summary {
+  text-align: left; white-space: pre-wrap; font-size: 15px; line-height: 1.5;
+  background: var(--field); border: 1px dashed var(--rule); padding: 14px 16px; user-select: all;
+}
+.note { font-size: 15px; font-style: italic; color: var(--ink-soft); }
+.textlink { background: none; border: 0; color: var(--ink); font: inherit; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 4px; justify-self: center; }
+
+/* Cards: registry and places to stay */
+.cards { display: grid; gap: 14px; max-width: 560px; margin: 0 auto; }
+.card {
+  background: var(--paper-2); border: 1px solid var(--rule); padding: 22px 20px;
+  display: grid; grid-template-columns: 1fr auto; column-gap: 20px; row-gap: 6px; align-items: center; min-width: 0; text-align: left;
+}
+.card > :not(.btn) { grid-column: 1; }
+.card > .btn { grid-column: 2; grid-row: 1 / span 3; margin-top: 0 !important; }
+@media (max-width: 520px) {
+  .card { grid-template-columns: 1fr; text-align: center; }
+  .card > .btn { grid-column: 1; grid-row: auto; justify-self: center; margin-top: 8px !important; }
+}
+.card h3 { font-family: var(--display); font-weight: 400; font-size: 18px; letter-spacing: .08em; margin: 0; text-wrap: balance; }
+.card p { margin: 0; font-size: 15.5px; line-height: 1.45; }
+.card .meta { font-family: var(--display); font-size: 11px; letter-spacing: .16em; color: var(--gold-deep); }
+.card .btn { margin-top: 8px; justify-self: center; }
+.copyline { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.copyline code { font-family: var(--serif); font-size: 17px; background: var(--field); padding: 4px 10px; border: 1px solid var(--rule); user-select: all; }
+
+/* Directions */
+.venue { text-align: center; display: grid; gap: 6px; }
+.venue .name { font-family: var(--display); font-size: clamp(22px, 5.6vw, 28px); letter-spacing: .08em; margin: 0; }
+.venue address { font-style: italic; color: var(--ink-soft); }
+.route-list { list-style: none; padding: 0; margin: 30px auto 0; max-width: 520px; display: grid; gap: 18px; }
+.route-list li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline; border-top: 1px solid var(--rule); padding-top: 16px; }
+.route-list p { margin: 0; font-size: 16px; }
+.daydir + .daydir { margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--rule); }
+.daydir .btn-row { margin-top: 22px; }
+.venue .note { margin: 4px 0 0; font-size: 16px; color: var(--ink-soft); }
+@media (max-width: 480px) { .route-list li { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Gallery */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; grid-auto-flow: row dense; }
+@media (max-width: 440px) { .gallery { gap: 6px; } }
+.gallery button { padding: 0; border: 0; background: var(--paper-2); cursor: zoom-in; aspect-ratio: 1; overflow: hidden; }
+.gallery button.feature { grid-column: span 2; grid-row: span 2; }
+.gallery button.wide { grid-column: span 2; aspect-ratio: auto; position: relative; min-height: 100%; }
+.gallery button.wide img { position: absolute; inset: 0; }   /* height comes from the square tile beside it */
+.gallery img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .6s ease; }
+/* black and white until hovered, focused or opened full size (the lightbox shows the colour original) */
+.gallery img { filter: grayscale(1) contrast(1.04); }
+.gallery button:hover img, .gallery button:focus-visible img { filter: none; transform: scale(1.04); }
+.gallery button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.empty {
+  border: 1px dashed var(--rule); padding: 40px 20px; text-align: center; display: grid; gap: 10px; justify-items: center;
+}
+.empty .frames { display: flex; gap: 10px; }
+.empty .frames i { width: 56px; height: 70px; border: 1px solid var(--rule); background: var(--paper-2); }
+.empty .frames i:nth-child(2) { height: 84px; margin-top: -7px; }
+.empty p { margin: 0; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 50; background: rgba(40, 24, 16, .9);
+  display: grid; place-items: center;
+  padding: calc(48px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.gallery button img { image-rendering: auto; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+.lb-btn {
+  position: absolute; background: rgba(241,236,228,.12); color: #F1ECE4; border: 1px solid rgba(241,236,228,.35);
+  width: 44px; height: 44px; font-size: 22px; cursor: pointer; display: grid; place-items: center;
+}
+.lb-close { top: calc(10px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); }
+.lb-prev { left: max(12px, env(safe-area-inset-left, 0px)); top: 50%; }
+.lb-next { right: max(12px, env(safe-area-inset-right, 0px)); top: 50%; }
+
+footer { text-align: center; display: grid; gap: 6px; padding-top: 10px; }
+footer { justify-items: center; }
+.preview-note { margin: 0; text-align: center; font-family: var(--display); font-size: 12px; letter-spacing: .24em; color: var(--ink-soft); border: 1px dashed var(--rule); padding: 8px 12px; }
+footer .mp { width: 150px; height: auto; margin-bottom: 8px; }
+footer p { margin: 0; font-family: var(--display); font-size: 11px; letter-spacing: .22em; color: var(--ink-soft); }
+footer .credit { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 10.5px; letter-spacing: .26em; }
+footer .credit a { color: inherit; text-decoration: none; }
+footer .credit a:hover, footer .credit a:focus-visible { color: var(--ink); }
+footer .credit-contact { display: block; margin-top: 6px; letter-spacing: .12em; }
+footer .credit b { font-weight: 700; color: var(--ink); }
+</style>
+<link rel="stylesheet" href="motion.css">
+<script>(function(d){var r=d.documentElement;if(window.IntersectionObserver&&!matchMedia("(prefers-reduced-motion: reduce)").matches){r.className+=" mo";setTimeout(function(){if(!window.__mo)r.className=r.className.replace(/\bmo\b/,"")},4000)}})(document)</script>
+
+<nav class="nav" aria-label="Sections">
+  <div class="nav-inner">
+    <a class="logo" href="#top" aria-label="Duduzile and Sipho home">
+      <img src="logo.png" width="184" height="92" alt="">
+    </a>
+    <div class="links">
+      <a href="#rsvp">RSVP</a>
+      <a href="#registry">GIFTS</a>
+      <a href="#stay">STAY</a>
+      <a href="#directions">DIRECTIONS</a>
+      <a href="#gallery">GALLERY</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <p class="preview-note" id="preview-note" hidden>SAMPLE DETAILS · FOR PREVIEW ONLY</p>
+
+  <!-- Hero: the couple's artwork as supplied -->
+  <section class="sheet hero" aria-label="Save the date">
+    <img src="save-the-date.jpg" width="1254" height="1254"
+         alt="Wedding invitation. Duduzile and Sipho, 19 and 20 December 2026, Dindela, Elias Motsoaledi Local Municipality, Limpopo.">
+    <div class="hero-foot">
+      <p class="kicker">19 & 20 DECEMBER 2026</p>
+      <div class="countdown" id="countdown" aria-live="off">
+        <div><b id="cd-d">–</b><span>DAYS</span></div>
+        <div><b id="cd-h">–</b><span>HOURS</span></div>
+        <div><b id="cd-m">–</b><span>MIN</span></div>
+        <div><b id="cd-s">–</b><span>SEC</span></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn" id="hero-rsvp" href="#rsvp">KINDLY REPLY</a>
+        <a class="btn ghost" id="hero-cal" href="#" target="_blank" rel="noopener">ADD TO CALENDAR</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Day -->
+  <section class="sheet pr" id="day" aria-labelledby="day-h">
+    <p class="kicker">THE CELEBRATION</p>
+    <h2 id="day-h">The Day</h2>
+    <div class="short-rule"></div>
+    <div class="events" id="events"></div>
+    <div class="dress">
+      <p class="label">DRESS CODE</p>
+      <p id="dress-line"></p>
+      <p class="sub" id="colours-line" hidden style="font-size:.82em;font-style:italic;margin-top:6px;color:var(--ink-soft)"></p>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="sheet pl" id="rsvp" aria-labelledby="rsvp-h">
+    <p class="kicker" data-k="rsvpByLine"></p>
+    <h2 id="rsvp-h">Kindly Reply</h2>
+    <div class="short-rule"></div>
+    <p class="note personal" id="rsvp-personal" style="margin:0 0 24px;text-align:center">This invitation is personal. Please reply only for the guests invited on it, and do not share this link with anyone.</p>
+
+    <div class="empty" id="rsvp-closed" hidden>
+      <p>RSVPs are now closed.</p>
+      <p class="note">Thank you to everyone who has already replied. We are no longer accepting new responses.</p>
+    </div>
+    <form class="form" id="rsvp-form" novalidate>
+      <div class="field">
+        <label class="label" for="f-name">FULL NAME <span aria-hidden="true">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Lerato Mokoena" required>
+      </div>
+      <div class="field">
+        <label class="label" for="f-email">EMAIL ADDRESS <span aria-hidden="true">*</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="We will send your confirmation here" required>
+      </div>
+      <div class="field">
+        <label class="label" for="f-phone">CELL NUMBER</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 082 123 4567">
+      </div>
+      <div class="field" role="radiogroup" aria-labelledby="att-lbl">
+        <span class="label" id="att-lbl">WILL YOU ATTEND? <span aria-hidden="true">*</span></span>
+        <div class="choice">
+          <input type="radio" id="f-yes" name="attending" value="yes">
+          <label for="f-yes">Joyfully accepts</label>
+          <input type="radio" id="f-no" name="attending" value="no">
+          <label for="f-no">Regretfully declines</label>
+        </div>
+      </div>
+      <div class="row2" id="attend-extra">
+        <div class="field">
+          <label class="label" for="f-guests">NUMBER ATTENDING</label>
+          <select id="f-guests" name="guests"></select>
+        </div>
+        <div class="field">
+          <label class="label" for="f-diet">DIETARY NEEDS</label>
+          <select id="f-diet" name="diet">
+            <option>None</option><option>Vegetarian</option><option>Vegan</option>
+            <option>Halaal</option><option>No pork</option><option>Allergy (see note)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="f-note">WELL WISHES FOR DUDUZILE & SIPHO</label>
+        <p class="note" id="f-note-help" style="margin:0;font-size:15px;line-height:1.45">Optional. Leave the couple a message of love, a blessing or a few words of advice for their marriage. They will read every one. If there is something they should know, such as an allergy or that you may arrive late, add it here too.</p>
+        <textarea id="f-note" name="note" aria-describedby="f-note-help" style="min-height:120px" placeholder="Your message…"></textarea>
+      </div>
+      <p class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+      <p class="err" id="form-err" hidden></p>
+      <button class="btn block" type="submit" id="form-submit">SEND REPLY</button>
+      <p class="note" style="text-align:center;margin:0">You will receive a confirmation by email.</p>
+    </form>
+    <div class="done" id="rsvp-done" hidden>
+      <p class="label">THANK YOU</p>
+      <p id="done-msg"></p>
+      <pre class="summary" id="done-summary"></pre>
+      <button type="button" class="textlink" id="done-again">Submit another reply</button>
+    </div>
+  </section>
+
+  <!-- Registry -->
+  <section class="sheet pr" id="registry" aria-labelledby="reg-h">
+    <p class="kicker">WITH LOVE</p>
+    <h2 id="reg-h">Gifts</h2>
+    <div class="short-rule"></div>
+    <p class="lead" id="registry-note"></p>
+    <div class="cards" id="registry-cards"></div>
+  </section>
+
+  <!-- Stay -->
+  <section class="sheet pl" id="stay" aria-labelledby="stay-h">
+    <p class="kicker">WHERE TO STAY</p>
+    <h2 id="stay-h">Places to Stay</h2>
+    <div class="short-rule"></div>
+    <p class="lead" id="stay-note"></p>
+    <div class="cards" id="stay-cards"></div>
+  </section>
+
+  <!-- Directions -->
+  <section class="sheet pr" id="directions" aria-labelledby="dir-h">
+    <p class="kicker">FINDING US</p>
+    <h2 id="dir-h">Directions</h2>
+    <div class="short-rule"></div>
+    <div id="directions-body"></div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="sheet pl" id="gallery" aria-labelledby="gal-h">
+    <p class="kicker">MOMENTS</p>
+    <h2 id="gal-h">Gallery</h2>
+    <div class="short-rule"></div>
+    <div class="gallery" id="gallery-grid"></div>
+    <div class="empty" id="gallery-empty" hidden>
+      <div class="frames" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p>Photos will appear here soon.</p>
+    </div>
+  </section>
+
+  <footer>
+    <img class="mp" src="logo.svg" width="150" height="75" alt="">
+    <p>DUDUZILE & SIPHO</p>
+    <p>19 & 20 DECEMBER 2026 · DINDELA</p>
+    <p class="credit">Site by <a href="https://www.khemoconnect.co.za/" target="_blank" rel="noopener"><b>Khemo Connect</b></a>
+      <span class="credit-contact"><a href="mailto:khwezi@khemo.co.za">khwezi@khemo.co.za</a></span></p>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close">×</button>
+  <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="">
+  <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next">›</button>
+</div>
+
+<script>
+const SITE = {
+  // SAMPLE DETAILS for preview. Replace with the couple's real details, or set a field to ""
+  // and that section shows "to follow with the formal invitation". Set preview:false to hide the banner.
+  preview: false,
+  date: { y: 2026, m: 12, d: 19, hour: 0, minute: 0 },   // countdown target: start of the first day, SAST
+  area: "Dindela, Elias Motsoaledi Local Municipality, Limpopo",
+  // Two-day wedding. A day with place: null shows "Venue to follow". Once the venue is confirmed, fill in
+  // place { name, address, map (Google Maps link), lat, lng } and the map buttons appear automatically.
+  // Set time: "15:00" on a day once programme times are known.
+  days: [
+    { weekday: "Saturday", y: 2026, m: 12, d: 19, time: "10:00", venue: "The Bride's Home", note: "Dindela, Limpopo",
+      place: { name: "The Bride's Home", address: "Dindela, Elias Motsoaledi Local Municipality, Limpopo",
+               map: "https://www.google.com/maps?q=-25.054162979125977,29.719585418701172&z=17&hl=en", lat: -25.054163, lng: 29.719585 } },
+    { weekday: "Sunday", y: 2026, m: 12, d: 20, time: "12:00", venue: "The Groom's Home", note: "Dindela, Limpopo",
+      place: { name: "The Groom's Home", address: "Dindela, Elias Motsoaledi Local Municipality, Limpopo",
+               map: "https://www.google.com/maps?q=-25.062538146972656,29.722211837768555&z=17&hl=en", lat: -25.062538, lng: 29.722212 } }
+  ],
+  dressCode: "Formal or traditional wear",              // confirmed by the couple
+  colours: "Chocolate brown, champagne & white",         // wedding colour scheme, confirmed
+
+  rsvpBy: "15 November 2026",                            // confirmed by the couple
+  rsvpOnline: false,
+  approval: true,     // the couple approve each "Yes" in the RSVP sheet; guests are emailed once approved (APPROVAL in apps-script/Code.gs)                                      // replies go to /api/rsvp, then the couple's Google Sheet (see README)
+  rsvpEmail: "phasha8@gmail.com",                        // only used in the "send from your own email app" fallback if the form cannot send
+  maxGuests: 2,
+
+  routes: [
+    { from: "Directions", text: "Use the map buttons above for the live route to each venue." },
+    { from: "Arrival", text: "Saturday starts at 10:00 and Sunday at 12:00. Please arrive a little early." }
+  ],
+
+  registryNote: "Your presence is the greatest gift to us. If you would like to contribute further, we would be thankful for a monetary gift or a voucher from the stores below.",
+  registry: [
+    { title: "Bank Details", meta: "MONETARY GIFT",                          // confirmed by the couple
+      lines: ["Capitec Bank", "Mr S.M. Mahlangu", "Savings account: 1459994327", "Branch code: 470010"],
+      copy: "1459994327", cta: "COPY ACCOUNT NUMBER" },
+    { title: "Voucher Options", meta: "STORE VOUCHERS",                     // confirmed by the couple
+      lines: ["@home", "Mr Price Home", "Woolworths"] }
+  ],
+
+  stayNote: "Where to stay near Dindela. Mention the Duduzile & Sipho wedding when booking, and book early.",
+  stays: [
+    { name: "Esibayeni Guest House", meta: "MONSTERLUS · ≈ 3 KM FROM DINDELA", text: "Guest house with a pool and breakfast, on the R579 in Monsterlus. Ask them for a location pin when you book: guests report the Google pin can be off.",
+      phone: "+27637121494", phoneLabel: "063 712 1494", wa: "27637121494",
+      map: "https://www.google.com/maps/search/?api=1&query=Esibayeni%20Guest%20House&query_place_id=ChIJIXbvSE2_wR4RPwwVpdb85rM", link: "" },
+    { name: "Kingdoms Lodge and Restaurant", meta: "GROBLERSDAL · ≈ 35 KM FROM DINDELA", text: "Lodge rooms with an on-site restaurant, on the N11 outside Groblersdal.",
+      phone: "+27131102013", phoneLabel: "013 110 2013",
+      map: "https://www.google.com/maps/search/?api=1&query=Kingdoms%20Lodge%20and%20Restaurant&query_place_id=ChIJe4UthuxKwB4RNMPz_RQ6BaA", link: "" }
+  ]
+};
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+/* Fill static copy from SITE */
+if (SITE.preview) $("preview-note").hidden = false;
+$("dress-line").textContent = SITE.dressCode || "To follow with the formal invitation";
+if (SITE.colours) { $("colours-line").textContent = "Colours: " + SITE.colours; $("colours-line").hidden = false; }
+const derived = {
+  rsvpByLine: SITE.rsvpBy ? "PLEASE REPLY BY " + SITE.rsvpBy.toUpperCase() : "19 & 20 DECEMBER 2026",
+  rsvpEmail: SITE.rsvpEmail
+};
+document.querySelectorAll("[data-k]").forEach(n => { n.textContent = derived[n.dataset.k] ?? SITE[n.dataset.k] ?? ""; });
+
+/* Countdown */
+(function () {
+  const t = SITE.date;
+  const target = Date.UTC(t.y, t.m - 1, t.d, (t.hour || 0) - 2, t.minute || 0); // SAST = UTC+2
+  function tick() {
+    let ms = target - Date.now();
+    if (ms < 0) ms = 0;
+    const s = Math.floor(ms / 1000);
+    $("cd-d").textContent = Math.floor(s / 86400);
+    $("cd-h").textContent = Math.floor((s % 86400) / 3600);
+    $("cd-m").textContent = Math.floor((s % 3600) / 60);
+    $("cd-s").textContent = s % 60;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* Events block */
+(function () {
+  const root = $("events");
+  SITE.days.forEach((d, i) => {
+    const box = el("div", "event");
+    box.innerHTML = `<p class="label">${d.weekday.toUpperCase()}</p>
+      <p class="time">${d.time || "TBC"}</p>
+      <p class="venue-line">${d.venue || "Venue to follow"}</p>
+      <p class="sub">${d.note || ""}</p>`;
+    root.append(box);
+  });
+})();
+
+/* Calendar link */
+(function () {
+  const d0 = SITE.days[0], d1 = SITE.days[SITE.days.length - 1];
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function icsDate(y, m, d, time) {
+    const [hh, mm] = (time || "00:00").split(":");
+    return `${y}${pad(m)}${pad(d)}T${pad(hh)}${pad(mm)}00`;
+  }
+  const start = icsDate(d0.y, d0.m, d0.d, d0.time);
+  const endDay = new Date(Date.UTC(d1.y, d1.m - 1, d1.d + 1));
+  const end = `${endDay.getUTCFullYear()}${pad(endDay.getUTCMonth() + 1)}${pad(endDay.getUTCDate())}T000000`;
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DuduzileSipho//Wedding//EN", "BEGIN:VEVENT",
+    `DTSTART;TZID=Africa/Johannesburg:${start}`,
+    `DTEND;TZID=Africa/Johannesburg:${end}`,
+    "SUMMARY:Duduzile & Sipho Wedding",
+    `LOCATION:${SITE.area || ""}`,
+    "END:VEVENT", "END:VCALENDAR"
+  ].join("\r\n");
+  $("hero-cal").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+  $("hero-cal").download = "duduzile-sipho-wedding.ics";
+})();
+
+/* Registry */
+(function () {
+  $("registry-note").textContent = SITE.registryNote || "";
+  const root = $("registry-cards");
+  (SITE.registry || []).forEach(r => {
+    const card = el("div", "card");
+    const h = el("h3", null, r.title); card.append(h);
+    if (r.meta) card.append(el("p", "meta", r.meta));
+    (r.lines || []).forEach(line => card.append(el("p", null, line)));
+    if (r.copy) {
+      const btn = el("button", "btn", r.cta || "COPY");
+      btn.type = "button";
+      btn.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(r.copy); btn.textContent = "COPIED"; setTimeout(() => btn.textContent = r.cta || "COPY", 1500); }
+        catch { btn.textContent = r.copy; }
+      });
+      card.append(btn);
+    }
+    root.append(card);
+  });
+})();
+
+/* Stay */
+(function () {
+  $("stay-note").textContent = SITE.stayNote || "";
+  const root = $("stay-cards");
+  (SITE.stays || []).forEach(s => {
+    const card = el("div", "card");
+    card.append(el("h3", null, s.name));
+    if (s.meta) card.append(el("p", "meta", s.meta));
+    if (s.text) card.append(el("p", null, s.text));
+    const actions = el("div", "btn-row");
+    actions.style.gridColumn = "1 / -1";
+    if (s.phone) {
+      const a = el("a", "btn ghost", s.phoneLabel || s.phone);
+      a.href = "tel:" + s.phone; actions.append(a);
+    }
+    if (s.wa) {
+      const a = el("a", "btn ghost", "WHATSAPP");
+      a.href = "https://wa.me/" + s.wa; a.target = "_blank"; a.rel = "noopener"; actions.append(a);
+    }
+    if (s.map) {
+      const a = el("a", "btn", "MAP");
+      a.href = s.map; a.target = "_blank"; a.rel = "noopener"; actions.append(a);
+    }
+    if (s.link) {
+      const a = el("a", "btn", "BOOK");
+      a.href = s.link; a.target = "_blank"; a.rel = "noopener"; actions.append(a);
+    }
+    card.append(actions);
+    root.append(card);
+  });
+})();
+
+/* Directions */
+(function () {
+  const root = $("directions-body");
+  SITE.days.forEach((d, i) => {
+    const block = el("div", "daydir");
+    const venue = el("div", "venue");
+    venue.append(el("p", "label", d.weekday.toUpperCase()));
+    venue.append(el("p", "name", (d.place && d.place.name) || d.venue || "Venue to follow"));
+    if (d.place && d.place.address) {
+      const addr = el("address"); addr.textContent = d.place.address; venue.append(addr);
+    } else if (d.note) {
+      venue.append(el("p", "note", d.note));
+    }
+    block.append(venue);
+    if (d.place && d.place.map) {
+      const row = el("div", "btn-row");
+      const a = el("a", "btn", "OPEN IN MAPS");
+      a.href = d.place.map; a.target = "_blank"; a.rel = "noopener";
+      row.append(a);
+      block.append(row);
+    }
+    root.append(block);
+  });
+  if (SITE.routes && SITE.routes.length) {
+    const ul = el("ul", "route-list");
+    SITE.routes.forEach(r => {
+      const li = el("li");
+      li.append(el("span", "label", r.from));
+      li.append(el("p", null, r.text));
+      ul.append(li);
+    });
+    root.append(ul);
+  }
+})();
+
+/* Gallery */
+(function () {
+  fetch("gallery.json").then(r => r.json()).then(list => {
+    const grid = $("gallery-grid");
+    if (!list || !list.length) { $("gallery-empty").hidden = false; return; }
+    list.forEach((item, i) => {
+      const btn = el("button");
+      btn.type = "button";
+      if (i === 0) btn.classList.add("feature");
+      const img = el("img");
+      img.src = item.thumb || item.src;
+      img.alt = item.alt || "";
+      img.loading = "lazy";
+      btn.append(img);
+      btn.addEventListener("click", () => openLb(i));
+      grid.append(btn);
+    });
+    window.__gallery = list;
+  }).catch(() => { $("gallery-empty").hidden = false; });
+
+  let lbIdx = 0;
+  function openLb(i) {
+    const list = window.__gallery || [];
+    if (!list.length) return;
+    lbIdx = i;
+    $("lb-img").src = list[i].src;
+    $("lb-img").alt = list[i].alt || "";
+    $("lightbox").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeLb() {
+    $("lightbox").hidden = true;
+    document.body.style.overflow = "";
+  }
+  function step(n) {
+    const list = window.__gallery || [];
+    if (!list.length) return;
+    lbIdx = (lbIdx + n + list.length) % list.length;
+    $("lb-img").src = list[lbIdx].src;
+    $("lb-img").alt = list[lbIdx].alt || "";
+  }
+  $("lb-close").onclick = closeLb;
+  $("lb-prev").onclick = () => step(-1);
+  $("lb-next").onclick = () => step(1);
+  $("lightbox").addEventListener("click", e => { if (e.target === $("lightbox")) closeLb(); });
+  document.addEventListener("keydown", e => {
+    if ($("lightbox").hidden) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+})();
+
+/* RSVP: online form, replies go to the couple's Google Sheet */
+if (!SITE.rsvpOnline) { $("rsvp-closed").hidden = false; $("rsvp-form").hidden = true; $("hero-rsvp").hidden = true; }
+for (let i = 1; i <= SITE.maxGuests; i++) {
+  const o = el("option", null, i === 1 ? "1 (just me)" : String(i)); o.value = i; $("f-guests").append(o);
+}
+const form = $("rsvp-form");
+const DRAFT = "ds-rsvp-draft";
+try {
+  const d = JSON.parse(localStorage.getItem(DRAFT) || "null");
+  if (d) for (const [k, v] of Object.entries(d)) {
+    const f = form.elements[k]; if (!f) continue;
+    if (f.type === "radio") { const r = form.querySelector(`input[name="${k}"][value="${v}"]`); if (r) r.checked = true; }
+    else f.value = v;
+  }
+} catch {}
+form.addEventListener("input", () => {
+  const data = {};
+  new FormData(form).forEach((v, k) => { if (k !== "website") data[k] = v; });
+  try { localStorage.setItem(DRAFT, JSON.stringify(data)); } catch {}
+});
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("form-err").hidden = true;
+  const fd = new FormData(form);
+  if (fd.get("website")) return; // honeypot
+  if (!fd.get("name") || !fd.get("email") || !fd.get("attending")) {
+    $("form-err").textContent = "Please complete the required fields."; $("form-err").hidden = false; return;
+  }
+  const payload = Object.fromEntries(fd.entries());
+  delete payload.website;
+  $("form-submit").disabled = true; $("form-submit").textContent = "SENDING…";
+  try {
+    const res = await fetch("/api/rsvp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(j.error || "Could not send");
+    try { localStorage.removeItem(DRAFT); } catch {}
+    form.hidden = true;
+    $("rsvp-done").hidden = false;
+    const yes = payload.attending === "yes";
+    $("done-msg").textContent = yes
+      ? (SITE.approval ? "Your reply is with the couple for confirmation. You will receive an email once it is approved." : "We have received your reply. See you at the celebration.")
+      : "Thank you for letting us know. You will be missed.";
+    $("done-summary").textContent = [
+      payload.name, payload.email, payload.phone || "",
+      yes ? `Attending · ${payload.guests || 1} guest(s) · ${payload.diet || "None"}` : "Not attending",
+      payload.note || ""
+    ].filter(Boolean).join("\n");
+  } catch (err) {
+    $("form-err").textContent = "We could not send your reply just now. Please try again, or email " + (SITE.rsvpEmail || "the couple") + ".";
+    $("form-err").hidden = false;
+  } finally {
+    $("form-submit").disabled = false; $("form-submit").textContent = "SEND REPLY";
+  }
+});
+$("done-again")?.addEventListener("click", () => {
+  $("rsvp-done").hidden = true; form.hidden = false; form.reset();
+});
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="scene.js"></script>
+
+</body>
+</html>
