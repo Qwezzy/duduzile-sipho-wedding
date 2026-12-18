@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<title>Duduzile &amp; Sipho — Saturday Venue &amp; Travel Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display+SC:wght@400;700&display=swap">
+<style>
+:root {
+  --ground: #E9DECB;
+  --paper: #FCFAF6;
+  --paper-2: #F2EADD;
+  --ink: #3A2317;
+  --ink-soft: #6A4D3B;
+  --gold: #A8845A;
+  --gold-deep: #7A5838;
+  --rule: rgba(168, 132, 90, .55);
+  --display: "Playfair Display SC", "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
+  --serif: "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1080px;
+  height: 1360px;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+.canvas {
+  width: 1080px;
+  height: 1360px;
+  padding: 26px;
+  background: var(--ground);
+  display: grid;
+}
+.sheet {
+  position: relative;
+  background-color: var(--paper);
+  background-image: url("leaf-tr.svg"), url("leaf-bl.svg");
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 0 top 0, left 0 bottom 0;
+  background-size: 290px auto, 290px auto;
+  box-shadow: 0 24px 50px -28px rgba(58, 35, 23, .28);
+  padding: 50px 76px 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.sheet::before, .sheet::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1.5px solid var(--rule);
+}
+.sheet::before { inset: 18px; }
+.sheet::after { inset: 25px; }
+.sheet > * { position: relative; z-index: 1; width: 100%; }
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.monogram {
+  width: 118px;
+  height: auto;
+  margin-bottom: 14px;
+}
+.kicker {
+  font-family: var(--display);
+  font-size: 17px;
+  letter-spacing: .28em;
+  color: var(--gold-deep);
+  margin: 0;
+  padding-left: .28em;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 42px;
+  letter-spacing: .1em;
+  line-height: 1.18;
+  color: var(--gold);
+  margin: 10px 0 0;
+  padding-left: .1em;
+}
+.subtitle {
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink-soft);
+  margin: 8px 0 0;
+}
+
+.rule-diamond {
+  width: 220px;
+  height: 1.5px;
+  background: var(--gold);
+  margin: 24px auto;
+  position: relative;
+}
+.rule-diamond::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 7px var(--paper);
+}
+
+.stop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stop-badge {
+  font-family: var(--display);
+  font-size: 15px;
+  letter-spacing: .24em;
+  color: var(--gold-deep);
+  margin: 0;
+  padding-left: .24em;
+}
+.venue-name {
+  font-family: var(--display);
+  font-variant: small-caps;
+  font-weight: 400;
+  font-size: 36px;
+  letter-spacing: .09em;
+  color: var(--ink);
+  margin: 8px 0 0;
+  padding-left: .09em;
+}
+.address {
+  font-style: italic;
+  font-size: 21px;
+  color: var(--ink-soft);
+  margin: 6px 0 0;
+}
+
+.routes-box {
+  width: 100%;
+  margin-top: 22px;
+  background: rgba(242, 234, 221, .72);
+  border: 1px solid var(--rule);
+  padding: 22px 28px;
+  display: grid;
+  gap: 16px;
+  text-align: left;
+}
+.route-row {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 18px;
+  align-items: baseline;
+}
+.route-row + .route-row {
+  padding-top: 15px;
+  border-top: 1px solid var(--rule);
+}
+.route-from {
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: .18em;
+  color: var(--gold-deep);
+  line-height: 1.4;
+}
+.route-text {
+  font-size: 19px;
+  line-height: 1.48;
+  color: var(--ink);
+  margin: 0;
+}
+
+.prompt-note {
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink-soft);
+  margin: 18px 0 0;
+}
+
+.section-sep {
+  width: 100%;
+  max-width: 680px;
+  height: 1px;
+  background: var(--rule);
+  margin: 24px auto;
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.dress-line {
+  font-family: var(--display);
+  font-size: 13.5px;
+  letter-spacing: .18em;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.6;
+}
+.site-pill {
+  margin-top: 6px;
+  display: inline-block;
+  padding: 12px 30px 11px;
+  background: #4A2C1D;
+  color: #FBF7F0;
+  font-family: var(--display);
+  font-size: 15px;
+  letter-spacing: .22em;
+}
+.maps-hint {
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-soft);
+  margin: 4px 0 0;
+}
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <main class="sheet">
+      <header class="head">
+        <img class="monogram" src="logo.svg" alt="">
+        <p class="kicker">DUDUZILE &amp; SIPHO</p>
+        <h1>19 DECEMBER 2026</h1>
+        <p class="subtitle">Saturday Venue Details &amp; Driving Directions</p>
+      </header>
+
+      <div class="rule-diamond" aria-hidden="true"></div>
+
+      <section class="stop">
+        <p class="stop-badge">10:00 · MATRIMONIAL CEREMONY</p>
+        <h2 class="venue-name">Esibayeni Guest House</h2>
+        <p class="address">Stand 803, Paardenplaas A, R579, Monsterlus, Limpopo</p>
+
+        <div class="routes-box">
+          <div class="route-row">
+            <span class="route-from">FROM JOHANNESBURG</span>
+            <p class="route-text">Take the M2 and connect to the N12/N4 towards Mpumalanga. Take the R35 (Bethal/Middelburg) exit, continue towards the R555 and follow the route to the R579 in Monsterlus.</p>
+          </div>
+          <div class="route-row">
+            <span class="route-from">FROM PRETORIA</span>
+            <p class="route-text">Join the N4 towards Middelburg, take the Meyer Street / R555 route, and continue along the R555 towards the R579 in Monsterlus.</p>
+          </div>
+        </div>
+
+        <p class="prompt-note">Please allow sufficient travel time, as the ceremony starts promptly at 10:00.</p>
+      </section>
+
+      <div class="section-sep" aria-hidden="true"></div>
+
+      <section class="stop">
+        <p class="stop-badge">14:00 · BRIDE'S RECEPTION</p>
+        <h2 class="venue-name">44 Dindela</h2>
+        <p class="address">The Bride's Home · Dindela, Limpopo (≈ 3 km from Esibayeni)</p>
+      </section>
+
+      <div class="rule-diamond" aria-hidden="true"></div>
+
+      <footer class="foot">
+        <p class="dress-line">DRESS CODE: FORMAL OR TRADITIONAL WEAR<br>COLOURS: CHOCOLATE BROWN, CHAMPAGNE &amp; WHITE</p>
+        <div class="site-pill">WWW.DUDUZILEWEDSSIPHO.CO.ZA</div>
+        <p class="maps-hint">Open the site or tap the Google Maps links sent with this card for live navigation</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

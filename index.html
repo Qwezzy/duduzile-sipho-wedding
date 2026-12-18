@@ -150,6 +150,9 @@ h2 {
 .event { display: grid; gap: 6px; align-content: start; justify-items: center; padding: 6px clamp(10px, 3vw, 26px); min-width: 0; }
 .event + .event { border-left: 1px solid var(--rule); }
 .event p { margin: 0; text-wrap: balance; }
+.event-stop { display: grid; gap: 4px; justify-items: center; width: 100%; }
+.event-stop + .event-stop { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.event .stop-title { font-family: var(--display); font-size: 11px; letter-spacing: .16em; color: var(--ink-soft); margin-top: 2px; }
 .event .time { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 5.4vw, 30px); letter-spacing: .06em; line-height: 1.1; margin-top: 4px; font-variant-numeric: lining-nums; }
 .event .venue-line { font-size: 19px; line-height: 1.3; }
 .event .sub { font-style: italic; color: var(--ink-soft); font-size: 16px; line-height: 1.35; }
@@ -230,12 +233,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 .venue { text-align: center; display: grid; gap: 6px; }
 .venue .name { font-family: var(--display); font-size: clamp(22px, 5.6vw, 28px); letter-spacing: .08em; margin: 0; }
 .venue address { font-style: italic; color: var(--ink-soft); }
-.route-list { list-style: none; padding: 0; margin: 30px auto 0; max-width: 520px; display: grid; gap: 18px; }
-.route-list li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline; border-top: 1px solid var(--rule); padding-top: 16px; }
+.route-list { list-style: none; padding: 0; margin: 24px auto 0; max-width: 520px; display: grid; gap: 16px; }
+.route-list li { display: grid; grid-template-columns: 145px 1fr; gap: 16px; align-items: baseline; border-top: 1px solid var(--rule); padding-top: 16px; }
 .route-list p { margin: 0; font-size: 16px; }
 .daydir + .daydir { margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--rule); }
-.daydir .btn-row { margin-top: 22px; }
-.venue .note { margin: 4px 0 0; font-size: 16px; color: var(--ink-soft); }
+.daydir .btn-row { margin-top: 20px; }
+.venue .note { margin: 4px auto 0; max-width: 46ch; font-size: 15.5px; color: var(--ink-soft); }
 @media (max-width: 480px) { .route-list li { grid-template-columns: 1fr; gap: 4px; } }
 
 /* Gallery */
@@ -466,12 +469,46 @@ const SITE = {
   // place { name, address, map (Google Maps link), lat, lng } and the map buttons appear automatically.
   // Set time: "15:00" on a day once programme times are known.
   days: [
-    { weekday: "Saturday", y: 2026, m: 12, d: 19, time: "10:00", venue: "The Bride's Home", note: "Dindela, Limpopo",
-      place: { name: "The Bride's Home", address: "Dindela, Elias Motsoaledi Local Municipality, Limpopo",
-               map: "https://www.google.com/maps?q=-25.054162979125977,29.719585418701172&z=17&hl=en", lat: -25.054163, lng: 29.719585 } },
-    { weekday: "Sunday", y: 2026, m: 12, d: 20, time: "12:00", venue: "The Groom's Home", note: "Dindela, Limpopo",
-      place: { name: "The Groom's Home", address: "Dindela, Elias Motsoaledi Local Municipality, Limpopo",
-               map: "https://www.google.com/maps?q=-25.062538146972656,29.722211837768555&z=17&hl=en", lat: -25.062538, lng: 29.722212 } }
+    {
+      weekday: "Saturday", y: 2026, m: 12, d: 19, time: "10:00",
+      stops: [
+        {
+          title: "Matrimonial Ceremony",
+          time: "10:00",
+          venue: "Esibayeni Guest House",
+          sub: "Monsterlus · Starts promptly at 10:00",
+          address: "Stand 803, Paardenplaas A, R579, Monsterlus, Limpopo",
+          note: "Please allow sufficient travel time, as the ceremony starts promptly at 10:00. Note: some guests report the Google pin can be off — follow the R579 into Monsterlus.",
+          map: "https://www.google.com/maps/search/?api=1&query=Esibayeni%20Guest%20House&query_place_id=ChIJIXbvSE2_wR4RPwwVpdb85rM",
+          routes: [
+            { from: "From Johannesburg", text: "Take the M2 and connect to the N12/N4 towards Mpumalanga. Take the R35 (Bethal/Middelburg) exit, continue towards the R555 and follow the route to the R579 in Monsterlus." },
+            { from: "From Pretoria", text: "Join the N4 towards Middelburg, take the Meyer Street / R555 route, and continue along the R555 towards the R579 in Monsterlus." }
+          ]
+        },
+        {
+          title: "Bride's Reception",
+          time: "14:00",
+          venue: "44 Dindela",
+          sub: "The Bride's Home · Dindela, Limpopo",
+          address: "44 Dindela, Elias Motsoaledi Local Municipality, Limpopo",
+          note: "Approximately 3 km from Esibayeni Guest House.",
+          map: "https://www.google.com/maps?q=-25.054162979125977,29.719585418701172&z=17&hl=en"
+        }
+      ]
+    },
+    {
+      weekday: "Sunday", y: 2026, m: 12, d: 20, time: "12:00",
+      stops: [
+        {
+          title: "",
+          time: "12:00",
+          venue: "The Groom's Home",
+          sub: "Dindela, Limpopo",
+          address: "Dindela, Elias Motsoaledi Local Municipality, Limpopo",
+          map: "https://www.google.com/maps?q=-25.062538146972656,29.722211837768555&z=17&hl=en"
+        }
+      ]
+    }
   ],
   dressCode: "Formal or traditional wear",              // confirmed by the couple
   colours: "Chocolate brown, champagne & white",         // wedding colour scheme, confirmed
@@ -482,10 +519,7 @@ const SITE = {
   rsvpEmail: "phasha8@gmail.com",                        // only used in the "send from your own email app" fallback if the form cannot send
   maxGuests: 2,
 
-  routes: [
-    { from: "Directions", text: "Use the map buttons above for the live route to each venue." },
-    { from: "Arrival", text: "Saturday starts at 10:00 and Sunday at 12:00. Please arrive a little early." }
-  ],
+  routes: [],
 
   registryNote: "Your presence is the greatest gift to us. If you would like to contribute further, we would be thankful for a monetary gift or a voucher from the stores below.",
   registry: [
@@ -539,12 +573,18 @@ document.querySelectorAll("[data-k]").forEach(n => { n.textContent = derived[n.d
 /* Events block */
 (function () {
   const root = $("events");
-  SITE.days.forEach((d, i) => {
+  SITE.days.forEach((d) => {
     const box = el("div", "event");
-    box.innerHTML = `<p class="label">${d.weekday.toUpperCase()}</p>
-      <p class="time">${d.time || "TBC"}</p>
-      <p class="venue-line">${d.venue || "Venue to follow"}</p>
-      <p class="sub">${d.note || ""}</p>`;
+    box.append(el("p", "label", `${d.weekday.toUpperCase()} · ${d.d} DEC`));
+    const stops = d.stops || [{ time: d.time, venue: d.venue, sub: d.note }];
+    stops.forEach((s) => {
+      const stop = el("div", "event-stop");
+      if (s.title && stops.length > 1) stop.append(el("p", "stop-title", s.title.toUpperCase()));
+      stop.append(el("p", "time", s.time || "TBC"));
+      stop.append(el("p", "venue-line", s.venue || "Venue to follow"));
+      if (s.sub) stop.append(el("p", "sub", s.sub));
+      box.append(stop);
+    });
     root.append(box);
   });
 })();
@@ -629,25 +669,42 @@ document.querySelectorAll("[data-k]").forEach(n => { n.textContent = derived[n.d
 /* Directions */
 (function () {
   const root = $("directions-body");
-  SITE.days.forEach((d, i) => {
-    const block = el("div", "daydir");
-    const venue = el("div", "venue");
-    venue.append(el("p", "label", d.weekday.toUpperCase()));
-    venue.append(el("p", "name", (d.place && d.place.name) || d.venue || "Venue to follow"));
-    if (d.place && d.place.address) {
-      const addr = el("address"); addr.textContent = d.place.address; venue.append(addr);
-    } else if (d.note) {
-      venue.append(el("p", "note", d.note));
-    }
-    block.append(venue);
-    if (d.place && d.place.map) {
-      const row = el("div", "btn-row");
-      const a = el("a", "btn", "OPEN IN MAPS");
-      a.href = d.place.map; a.target = "_blank"; a.rel = "noopener";
-      row.append(a);
-      block.append(row);
-    }
-    root.append(block);
+  SITE.days.forEach((d) => {
+    const stops = d.stops || [{ time: d.time, venue: d.venue, address: d.place && d.place.address, map: d.place && d.place.map, note: d.note }];
+    stops.forEach((s) => {
+      const block = el("div", "daydir");
+      const venue = el("div", "venue");
+      const parts = [d.weekday.toUpperCase()];
+      if (s.time) parts.push(s.time);
+      if (s.title) parts.push(s.title.toUpperCase());
+      venue.append(el("p", "label", parts.join(" · ")));
+      venue.append(el("p", "name", s.venue || "Venue to follow"));
+      if (s.address) {
+        const addr = el("address"); addr.textContent = s.address; venue.append(addr);
+      }
+      if (s.note) {
+        venue.append(el("p", "note", s.note));
+      }
+      block.append(venue);
+      if (s.map) {
+        const row = el("div", "btn-row");
+        const a = el("a", "btn", "OPEN IN MAPS");
+        a.href = s.map; a.target = "_blank"; a.rel = "noopener";
+        row.append(a);
+        block.append(row);
+      }
+      if (s.routes && s.routes.length) {
+        const ul = el("ul", "route-list");
+        s.routes.forEach((r) => {
+          const li = el("li");
+          li.append(el("span", "label", r.from));
+          li.append(el("p", null, r.text));
+          ul.append(li);
+        });
+        block.append(ul);
+      }
+      root.append(block);
+    });
   });
   if (SITE.routes && SITE.routes.length) {
     const ul = el("ul", "route-list");
